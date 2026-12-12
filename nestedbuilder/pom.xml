@@ -6,7 +6,7 @@
 
   <groupId>jbc</groupId>
   <artifactId>nestedbuilder</artifactId>
-  <version>1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
 
   <name>nestedbuilder</name>
   <!-- FIXME change it to the project's website -->
@@ -16,6 +16,13 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>21</maven.compiler.release>
   </properties>
+
+  <distributionManagement>
+    <repository>
+      <id>github</id>
+      <url>https://maven.pkg.github.com/jeremybcook/java-libraries</url>
+    </repository>
+  </distributionManagement>
 
   <dependencies>
     <dependency>
