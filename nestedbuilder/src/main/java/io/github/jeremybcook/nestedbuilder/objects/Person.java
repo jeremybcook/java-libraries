@@ -1,8 +1,8 @@
-package jbc.nestedbuilder.objects;
+package io.github.jeremybcook.nestedbuilder.objects;
 
 import java.util.ArrayList;
 
-import jbc.nestedbuilder.NestedBuilder;
+import io.github.jeremybcook.nestedbuilder.NestedBuilder;
 
 public class Person {
     private String            name;

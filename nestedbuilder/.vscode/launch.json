@@ -5,7 +5,7 @@
             "type": "java",
             "name": "Launch App",
             "request": "launch",
-            "mainClass": "jbc.nestedbuilder.App",
+            "mainClass": "io.github.jeremybcook.nestedbuilder.App",
             "projectName": "nestedbuilder"
         }
     ]

@@ -1,6 +1,6 @@
-package jbc.nestedbuilder;
+package io.github.jeremybcook.nestedbuilder;
 
-import jbc.nestedbuilder.objects.Person;
+import io.github.jeremybcook.nestedbuilder.objects.Person;
 
 public class App {
     public static void main(String[] args) {

@@ -1,4 +1,4 @@
-package jbc.nestedbuilder;
+package io.github.jeremybcook.nestedbuilder;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;

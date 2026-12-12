@@ -1,10 +1,10 @@
-package jbc.nestedbuilder;
+package io.github.jeremybcook.nestedbuilder;
 
 import static org.junit.Assert.*;
 
 import org.junit.Test;
 
-import jbc.nestedbuilder.objects.Person;
+import io.github.jeremybcook.nestedbuilder.objects.Person;
 
 public class NestedBuilderTest {
     @Test
