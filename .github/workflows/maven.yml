@@ -24,6 +24,36 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ matrix.java }}
+          cache: maven
+          cache-dependency-path: nestedbuilder/pom.xml
+      - name: Test release automation
+        if: matrix.java == '21'
+        run: python3 -B -m unittest discover -s .github/scripts -p 'test_*.py'
       - name: Build and test nestedbuilder
         working-directory: nestedbuilder
         run: mvn --batch-mode --no-transfer-progress verify
+
+  publish:
+    name: Publish new nestedbuilder version
+    if: github.event_name == 'push'
+    needs: verify
+    runs-on: ubuntu-latest
+    concurrency:
+      group: nestedbuilder-publish
+      queue: max
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: nestedbuilder/pom.xml
+      - name: Publish and tag if new
+        run: python3 .github/scripts/publish_nestedbuilder.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
